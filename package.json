@@ -1,0 +1,18 @@
+{
+  "name": "bili-local-downloader",
+  "version": "1.0.0",
+  "description": "Local Bilibili downloader UI powered by yt-dlp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "update-ytdlp": "node -e \"require('youtube-dl-exec').update().then(() => console.log('yt-dlp updated'))\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "youtube-dl-exec": "^3.1.7"
+  }
+}

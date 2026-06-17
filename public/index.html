@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bili Local Downloader</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="B 站下载器">
+        <div class="topbar">
+          <div>
+            <h1>Bili Local Downloader</h1>
+            <p id="statusText">正在检查本地下载环境...</p>
+          </div>
+          <div class="status-pill" id="statusPill">检查中</div>
+        </div>
+
+        <form id="downloadForm" class="controls">
+          <label class="url-row">
+            <span>B 站链接</span>
+            <input id="urlInput" name="url" type="url" placeholder="https://www.bilibili.com/video/BV..." autocomplete="off" required>
+          </label>
+
+          <div class="control-grid">
+            <label>
+              <span>清晰度</span>
+              <select id="qualitySelect" name="quality">
+                <option value="best">最高可用</option>
+                <option value="1080">最高 1080p</option>
+                <option value="720">最高 720p</option>
+                <option value="audio">仅音频 MP3</option>
+              </select>
+            </label>
+
+            <label>
+              <span>登录态</span>
+              <select id="cookiesSelect" name="cookies">
+                <option value="none">不使用</option>
+                <option value="chrome">Chrome</option>
+                <option value="safari">Safari</option>
+                <option value="firefox">Firefox</option>
+                <option value="edge">Edge</option>
+              </select>
+            </label>
+
+            <label class="switch-row">
+              <input id="playlistInput" type="checkbox">
+              <span>下载分 P / 合集</span>
+            </label>
+
+            <label class="switch-row">
+              <input id="autoSaveInput" type="checkbox" checked>
+              <span>完成后保存到 Downloads</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="secondary" id="probeButton" type="button">解析</button>
+            <button class="primary" id="downloadButton" type="submit">直接下载</button>
+            <button class="danger" id="cancelButton" type="button" disabled>取消</button>
+          </div>
+        </form>
+
+        <section class="preview" id="preview" hidden>
+          <img id="thumb" alt="">
+          <div>
+            <h2 id="videoTitle"></h2>
+            <p id="videoMeta"></p>
+          </div>
+        </section>
+
+        <section class="progress-panel" aria-label="下载进度">
+          <div class="progress-head">
+            <span id="progressLabel">等待链接</span>
+            <span id="progressDetail"></span>
+          </div>
+          <div class="bar">
+            <div id="barFill"></div>
+          </div>
+        </section>
+
+        <section class="result-panel" id="resultPanel" hidden>
+          <h2>已完成</h2>
+          <div id="fileList"></div>
+        </section>
+
+        <section class="log-panel">
+          <div class="log-head">
+            <h2>日志</h2>
+            <button id="clearLog" type="button">清空</button>
+          </div>
+          <pre id="logBox"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
